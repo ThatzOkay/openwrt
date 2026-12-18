@@ -118,9 +118,22 @@ platform_do_upgrade() {
 	glinet,gl-ax1800|\
 	glinet,gl-axt1800|\
 	netgear,wax214|\
-	qihoo,360v6|\
+	qihoo,360v6)
+		nand_do_upgrade "$1"
+		;;
 	redmi,ax5|\
 	xiaomi,ax1800)
+		# Make sure that UART is enabled
+		fw_setenv boot_wait on
+		fw_setenv uart_en 1
+
+		# Enforce single partition.
+		fw_setenv flag_boot_rootfs 0
+		fw_setenv flag_last_success 0
+		fw_setenv flag_boot_success 1
+		fw_setenv flag_try_sys1_failed 8
+		fw_setenv flag_try_sys2_failed 8
+
 		nand_do_upgrade "$1"
 		;;
 	netgear,wax610|\
