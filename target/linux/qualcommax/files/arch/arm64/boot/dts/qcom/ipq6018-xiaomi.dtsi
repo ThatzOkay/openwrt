@@ -227,8 +227,12 @@
 };
 
 &q6_region {
-	/* same 40 MiB as the stock wcnss region, ipq6018.dtsi reserves 85 MiB */
-	reg = <0x0 0x4ab00000 0x0 0x2800000>;
+	/*
+	 * ipq6018.dtsi reserves 85 MiB. Stock reserves wcnss (40 MiB) and
+	 * directly behind it q6_etr_dump, rsvd1 and rsvd2 (1 MiB each), all
+	 * up to 0x4d5fffff. Linux must not touch any of it.
+	 */
+	reg = <0x0 0x4ab00000 0x0 0x3100000>;
 };
 
 &wifi {
