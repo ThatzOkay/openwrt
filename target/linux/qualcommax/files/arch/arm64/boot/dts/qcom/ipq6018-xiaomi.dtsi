@@ -226,10 +226,22 @@
 	label = "wan";
 };
 
+&q6_region {
+	/*
+	 * Stock runs FW memory mode 2 (qcom,tgt-mem-mode = <2>, the 256 MB
+	 * profile) with a 40 MiB wcnss region, followed by q6_etr_dump, rsvd1
+	 * and rsvd2 (1 MiB each): 43 MiB in total, up to 0x4d5fffff. Reserve
+	 * 49 MiB, which is 6 MiB more than stock. ipq6018.dtsi reserves 85 MiB,
+	 * and mode 1 (the 512 MB profile) needs 55 MiB, which leaves too little
+	 * of the 256 MB for Linux.
+	 */
+	reg = <0x0 0x4ab00000 0x0 0x3100000>;
+};
+
 &wifi {
 	status = "okay";
 
-	qcom,ath11k-fw-memory-mode = <1>;
+	qcom,ath11k-fw-memory-mode = <2>;
 };
 
 &qusb_phy_0 {
