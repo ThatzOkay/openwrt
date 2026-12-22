@@ -228,17 +228,19 @@
 
 &q6_region {
 	/*
-	 * FW memory mode 1 needs 55 MiB (the value of ipq6018-512m.dtsi, which
-	 * does not stick here because ipq6018-cp-cpu.dtsi includes ipq6018.dtsi
-	 * again). It also covers the q6_etr_dump and rsvd regions of stock.
+	 * Stock runs FW memory mode 2 (qcom,tgt-mem-mode = <2>, the 256 MB
+	 * profile) with a 40 MiB wcnss region, followed by q6_etr_dump, rsvd1
+	 * and rsvd2 (1 MiB each). Cover all of it, up to 0x4d5fffff. ipq6018.dtsi
+	 * reserves 85 MiB, and mode 1 (the 512 MB profile) needs 55 MiB, which
+	 * leaves too little of the 256 MB for Linux.
 	 */
-	reg = <0x0 0x4ab00000 0x0 0x3700000>;
+	reg = <0x0 0x4ab00000 0x0 0x3100000>;
 };
 
 &wifi {
 	status = "okay";
 
-	qcom,ath11k-fw-memory-mode = <1>;
+	qcom,ath11k-fw-memory-mode = <2>;
 };
 
 &qusb_phy_0 {
