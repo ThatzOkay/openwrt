@@ -1,0 +1,15 @@
+. /lib/functions.sh
+
+board=$(board_name)
+
+case "$board" in
+redmi,ax5|\
+xiaomi,ax1800)
+	# no NSS offload on this board, so let the CPU path use software
+	# flow offloading
+	uci -q set firewall.@defaults[0].flow_offloading='1'
+	uci commit firewall
+	;;
+esac
+
+exit 0
