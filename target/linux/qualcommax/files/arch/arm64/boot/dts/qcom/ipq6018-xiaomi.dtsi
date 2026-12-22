@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later OR MIT
 
-#include "ipq6018-512m.dtsi"
+#include "ipq6018.dtsi"
 #include "ipq6018-cp-cpu.dtsi"
 #include "ipq6018-ess.dtsi"
 
@@ -224,6 +224,15 @@
 	phy-handle = <&qca8075_4>;
 	phy-mode = "psgmii";
 	label = "wan";
+};
+
+&q6_region {
+	/*
+	 * FW memory mode 1 needs 55 MiB (the value of ipq6018-512m.dtsi, which
+	 * does not stick here because ipq6018-cp-cpu.dtsi includes ipq6018.dtsi
+	 * again). It also covers the q6_etr_dump and rsvd regions of stock.
+	 */
+	reg = <0x0 0x4ab00000 0x0 0x3700000>;
 };
 
 &wifi {
