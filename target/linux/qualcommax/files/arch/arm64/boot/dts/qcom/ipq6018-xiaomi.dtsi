@@ -241,6 +241,12 @@
 	status = "okay";
 
 	qcom,ath11k-fw-memory-mode = <2>;
+	/*
+	 * Stock sizes these rings at 1024 and 128 (QCA6018_i.ini). The ath11k
+	 * defaults of 4096 each leave too little of the 256 MB free.
+	 */
+	qcom,ath11k-rxdma-buf-ring-size = <1024>;
+	qcom,ath11k-rxdma-mon-buf-ring-size = <128>;
 };
 
 &qusb_phy_0 {
