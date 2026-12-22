@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later OR MIT
 
-#include "ipq6018.dtsi"
+#include "ipq6018-512m.dtsi"
 #include "ipq6018-cp-cpu.dtsi"
 #include "ipq6018-ess.dtsi"
 
@@ -224,15 +224,6 @@
 	phy-handle = <&qca8075_4>;
 	phy-mode = "psgmii";
 	label = "wan";
-};
-
-&q6_region {
-	/*
-	 * ipq6018.dtsi reserves 85 MiB. Stock reserves wcnss (40 MiB) and
-	 * directly behind it q6_etr_dump, rsvd1 and rsvd2 (1 MiB each), all
-	 * up to 0x4d5fffff. Linux must not touch any of it.
-	 */
-	reg = <0x0 0x4ab00000 0x0 0x3100000>;
 };
 
 &wifi {
