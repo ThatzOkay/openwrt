@@ -226,6 +226,11 @@
 	label = "wan";
 };
 
+&q6_region {
+	/* same 40 MiB as the stock wcnss region, ipq6018.dtsi reserves 85 MiB */
+	reg = <0x0 0x4ab00000 0x0 0x2800000>;
+};
+
 &wifi {
 	status = "okay";
 
