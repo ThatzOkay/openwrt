@@ -229,7 +229,7 @@ int qca_ppe_vlan_setup(struct dsa_switch *ds)
 			     PPE_EG_VSI_TAG_UNMODIFIED);
 
 	regmap_update_bits(priv->regmap, PPE_EG_BRIDGE_CONFIG,
-			   PPE_EG_L2_EDIT_EN, PPE_EG_L2_EDIT_EN);
+			   PPE_EG_L2_EDIT_EN, 0);
 
 	/* An entry nobody has written holds every port as a member. */
 	set_bit(PPE_VSI_NO_VLAN, priv->vsi_bitmap);
