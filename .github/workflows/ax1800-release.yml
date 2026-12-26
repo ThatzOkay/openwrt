@@ -71,8 +71,8 @@ jobs:
           needs serial or TFTP recovery. Wi-Fi is off until you enable it.
           NSS throughput and long uptime are untested.
 
-          Do not reboot within two minutes of NSS starting: it then stays off
-          until /etc/nss-wifi.pending is removed.
+          If the radios fail to start with NSS it is turned off until
+          /etc/nss-wifi.failed is removed; reboot to get Wi-Fi back without it.
           NOTES
           gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --prerelease --title "$tag" --notes-file notes.md \
